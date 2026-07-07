@@ -278,27 +278,56 @@ function initEvents() {
     });
   });
 
-  elements.openAuth.addEventListener('click', () => openModal(elements.authModal));
-  elements.openConfig.addEventListener('click', () => openModal(elements.configModal));
-  elements.heroCheckout.addEventListener('click', () => {
-    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
-  });
-  elements.openPayment.addEventListener('click', () => openModal(elements.paymentModal));
-  elements.checkoutForm.addEventListener('submit', handleCheckout);
-  elements.signupForm.addEventListener('submit', signUp);
-  elements.loginForm.addEventListener('submit', signIn);
-  elements.markSentBtn.addEventListener('click', handleMarkSent);
-  elements.saveConfigBtn.addEventListener('click', () => {
-    const url = elements.supabaseUrl.value.trim();
-    const key = elements.supabaseKey.value.trim();
-    if (!url || !key) {
-      showMessage(elements.paymentMessage, 'Enter your Supabase URL and anon key.', true);
-      return;
-    }
-    setSupabaseConfig(url, key);
-    showMessage(elements.paymentMessage, 'Supabase settings saved.');
-    closeModal(elements.configModal);
-  });
+  if (elements.openAuth) {
+    elements.openAuth.addEventListener('click', () => openModal(elements.authModal));
+  }
+
+  if (elements.openConfig) {
+    elements.openConfig.addEventListener('click', () => openModal(elements.configModal));
+  }
+
+  if (elements.heroCheckout) {
+    elements.heroCheckout.addEventListener('click', () => {
+      document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  if (elements.openPayment) {
+    elements.openPayment.addEventListener('click', () => {
+      renderPaymentOptions();
+      openModal(elements.paymentModal);
+    });
+  }
+
+  if (elements.checkoutForm) {
+    elements.checkoutForm.addEventListener('submit', handleCheckout);
+  }
+
+  if (elements.signupForm) {
+    elements.signupForm.addEventListener('submit', signUp);
+  }
+
+  if (elements.loginForm) {
+    elements.loginForm.addEventListener('submit', signIn);
+  }
+
+  if (elements.markSentBtn) {
+    elements.markSentBtn.addEventListener('click', handleMarkSent);
+  }
+
+  if (elements.saveConfigBtn) {
+    elements.saveConfigBtn.addEventListener('click', () => {
+      const url = elements.supabaseUrl.value.trim();
+      const key = elements.supabaseKey.value.trim();
+      if (!url || !key) {
+        showMessage(elements.paymentMessage, 'Enter your Supabase URL and anon key.', true);
+        return;
+      }
+      setSupabaseConfig(url, key);
+      showMessage(elements.paymentMessage, 'Supabase settings saved.');
+      closeModal(elements.configModal);
+    });
+  }
 
   document.querySelectorAll('.toggle-btn').forEach((button) => {
     button.addEventListener('click', () => setAuthMode(button.dataset.authMode));
@@ -308,19 +337,30 @@ function initEvents() {
     button.addEventListener('click', () => closeModal(document.getElementById(button.dataset.closeModal)));
   });
 
-  elements.authModal.addEventListener('click', (event) => {
-    if (event.target === elements.authModal) closeModal(elements.authModal);
-  });
-  elements.paymentModal.addEventListener('click', (event) => {
-    if (event.target === elements.paymentModal) closeModal(elements.paymentModal);
-  });
-  elements.configModal.addEventListener('click', (event) => {
-    if (event.target === elements.configModal) closeModal(elements.configModal);
-  });
+  if (elements.authModal) {
+    elements.authModal.addEventListener('click', (event) => {
+      if (event.target === elements.authModal) closeModal(elements.authModal);
+    });
+  }
 
-  const config = getSupabaseConfig();
-  elements.supabaseUrl.value = config.url;
-  elements.supabaseKey.value = config.key;
+  if (elements.paymentModal) {
+    elements.paymentModal.addEventListener('click', (event) => {
+      if (event.target === elements.paymentModal) closeModal(elements.paymentModal);
+    });
+  }
+
+  if (elements.configModal) {
+    elements.configModal.addEventListener('click', (event) => {
+      if (event.target === elements.configModal) closeModal(elements.configModal);
+    });
+  }
+
+  if (elements.supabaseUrl && elements.supabaseKey) {
+    const config = getSupabaseConfig();
+    elements.supabaseUrl.value = config.url;
+    elements.supabaseKey.value = config.key;
+  }
+
   renderPaymentOptions();
   setAuthMode('signup');
 }
