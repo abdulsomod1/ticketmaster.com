@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Master Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">TICKETMASTER</a>
+      <nav class="nav-links">
+        <a href="#events">Events</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#support">Support</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="openAuth" class="primary-btn">Login / Sign up</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Live events • Premium experiences</p>
+          <h1>Reserve unforgettable shows in a polished, fast checkout flow.</h1>
+          <p>
+            A modern ticketing experience with secure Supabase storage, easy sign-in,
+            and flexible payment options designed to feel like the original platform.
+          </p>
+          <div class="hero-actions">
+            <a href="#events" class="primary-btn">View Tickets</a>
+            <button id="heroCheckout" class="ghost-btn">Go to Checkout</button>
+          </div>
+          <ul class="hero-highlights">
+            <li>Fast secure checkout</li>
+            <li>Instant booking confirmation</li>
+            <li>Bank transfer support</li>
+          </ul>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-tag">Featured event</span>
+          <h3>AESPA LIVE TOUR - SYNK : COMPLEXITY</h3>
+          <p>Berlin • 26 Jan 2027 • 20:00 • Uber Arena</p>
+          <div class="hero-card-price">From €189</div>
+        </div>
+      </section>
+
+      <section id="events" class="events-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Popular now</p>
+            <h2>Tickets & packages</h2>
+          </div>
+          <p class="section-note">Choose a pass and continue to checkout.</p>
+        </div>
+
+        <div class="event-grid">
+          <article class="event-card" data-ticket="AESPA SEND-OFF VIP PACKAGE" data-price="456" data-zone="Block A rechts" data-row="1" data-seat="10">
+            <div class="card-badge">VIP</div>
+            <h3>AESPA SEND-OFF VIP PACKAGE</h3>
+            <p>Block A rechts • Row 1 • Seat 10</p>
+            <div class="ticket-meta">Di • 26 Jan 2027 • 20:00 • Uber Arena</div>
+            <div class="card-footer">
+              <span class="price">€456</span>
+              <button class="select-ticket">Select ticket</button>
+            </div>
+          </article>
+
+          <article class="event-card" data-ticket="Front Row Premium" data-price="199" data-zone="Block B" data-row="4" data-seat="12">
+            <div class="card-badge">Premium</div>
+            <h3>Front Row Premium</h3>
+            <p>Block B • Row 4 • Seat 12</p>
+            <div class="ticket-meta">Fri • 28 Jan 2027 • 19:30 • Mercedes-Benz Arena</div>
+            <div class="card-footer">
+              <span class="price">€199</span>
+              <button class="select-ticket">Select ticket</button>
+            </div>
+          </article>
+
+          <article class="event-card" data-ticket="Golden Circle Access" data-price="159" data-zone="Circle A" data-row="8" data-seat="22">
+            <div class="card-badge">Best seller</div>
+            <h3>Golden Circle Access</h3>
+            <p>Circle A • Row 8 • Seat 22</p>
+            <div class="ticket-meta">Sat • 30 Jan 2027 • 21:00 • Lanxess Arena</div>
+            <div class="card-footer">
+              <span class="price">€159</span>
+              <button class="select-ticket">Select ticket</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="checkout" class="checkout-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Secure checkout</p>
+            <h2>Checkout your order</h2>
+          </div>
+          <p class="section-note">Your details and payment choice are saved into Supabase.</p>
+        </div>
+
+        <div class="checkout-grid">
+          <form id="checkoutForm" class="checkout-card">
+            <label>
+              Full name
+              <input id="buyerName" type="text" placeholder="" required />
+            </label>
+            <label>
+              Email
+              <input id="buyerEmail" type="email" placeholder="" required />
+            </label>
+            <label>
+              Phone
+              <input id="buyerPhone" type="tel" placeholder="" />
+            </label>
+
+            <div id="selectedTicketBox" class="selected-ticket-box">
+              No ticket selected yet.
+            </div>
+
+            <button type="submit" class="primary-btn full-width">Continue to payment</button>
+          </form>
+
+          <div class="summary-card">
+            <h3>Order summary</h3>
+            <div class="summary-item">
+              <span>Ticket</span>
+              <strong id="summaryTicket">Select a package</strong>
+            </div>
+            <div class="summary-item">
+              <span>Price</span>
+              <strong id="summaryPrice">€0</strong>
+            </div>
+            <div class="summary-item">
+              <span>Payment</span>
+              <strong id="summaryPayment">Not selected</strong>
+            </div>
+            <button id="openPayment" class="ghost-btn full-width">Choose payment method</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="support" class="support-section">
+        <h2>Ticket support</h2>
+        <p>Need help with your booking? Review your selected ticket, confirm your payment method, and keep your order details ready for a smooth experience.</p>
+      </section>
+    </main>
+
+    <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="authTitle">Create account</h3>
+          <button class="close-btn" data-close-modal="authModal">×</button>
+        </div>
+        <div class="auth-toggle">
+          <button class="toggle-btn active" data-auth-mode="signup">Sign up</button>
+          <button class="toggle-btn" data-auth-mode="login">Login</button>
+        </div>
+        <form id="signupForm" class="auth-form">
+          <label>
+            Full name
+            <input id="signupName" type="text" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input id="signupEmail" type="email" placeholder="email" required />
+          </label>
+          <label>
+            Password
+            <input id="signupPassword" type="password" placeholder="Create a password" required />
+          </label>
+          <button class="primary-btn full-width" type="submit">Create account</button>
+        </form>
+        <form id="loginForm" class="auth-form hidden">
+          <label>
+            Email
+            <input id="loginEmail" type="email" placeholder="fake@mail.com" required />
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" placeholder="Your password" required />
+          </label>
+          <button class="primary-btn full-width" type="submit">Sign in</button>
+        </form>
+        <p id="authMessage" class="message-box"></p>
+      </div>
+    </div>
+
+    <div id="paymentModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Payment method</h3>
+          <button class="close-btn" data-close-modal="paymentModal">×</button>
+        </div>
+        <div id="paymentMethods" class="payment-list"></div>
+        <div id="paymentDetails" class="payment-details hidden"></div>
+        <div id="bankTransferActions" class="bank-actions hidden">
+          <label class="checkbox-row">
+            <input id="bankTransferConfirm" type="checkbox" />
+            <span>I confirm I will send the transfer via SEPA Instant.</span>
+          </label>
+          <button id="markSentBtn" class="primary-btn full-width" disabled>Mark as sent</button>
+        </div>
+        <p id="paymentMessage" class="message-box"></p>
+      </div>
+    </div>
+
+    <div id="configModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Supabase settings</h3>
+          <button class="close-btn" data-close-modal="configModal">×</button>
+        </div>
+        <label>
+          Supabase URL
+          <input id="supabaseUrl" type="text" placeholder="https://xyz.supabase.co" />
+        </label>
+        <label>
+          Supabase anon key
+          <input id="supabaseKey" type="password" placeholder="Your anon key" />
+        </label>
+        <button id="saveConfigBtn" class="primary-btn full-width">Save config</button>
+        <p class="helper-text">The app will use this data to save accounts and orders to Supabase without authentication.</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
